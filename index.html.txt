@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QASEEM | Birthday.exe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#03030c;
+color:white;
+font-family:Poppins,sans-serif;
+overflow-x:hidden;
+}
+
+#stars{
+position:fixed;
+inset:0;
+z-index:-3;
+}
+
+.bg{
+position:fixed;
+inset:0;
+z-index:-4;
+background:
+radial-gradient(circle at 20% 20%,#301052,transparent 40%),
+radial-gradient(circle at 80% 80%,#061d5a,transparent 45%),
+linear-gradient(135deg,#02020a,#10001c,#020613);
+background-size:300% 300%;
+animation:bg 15s infinite alternate;
+}
+
+@keyframes bg{
+to{background-position:100% 100%}
+}
+
+.glow{
+position:fixed;
+width:300px;
+height:300px;
+border-radius:50%;
+filter:blur(100px);
+opacity:.3;
+z-index:-2;
+animation:float 10s infinite alternate;
+}
+
+.g1{background:#ff00d4;top:0;left:-100px}
+.g2{background:#0055ff;bottom:0;right:-100px}
+
+@keyframes float{
+to{transform:translate(150px,100px)}
+}
+
+.container{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:25px;
+}
+
+.card{
+width:100%;
+max-width:850px;
+padding:50px 25px;
+text-align:center;
+border:1px solid #ffffff20;
+border-radius:30px;
+background:#ffffff08;
+backdrop-filter:blur(20px);
+box-shadow:0 0 80px #8000ff15;
+animation:entry 2s ease;
+}
+
+@keyframes entry{
+from{opacity:0;transform:translateY(50px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.top{
+font-family:Orbitron;
+font-size:11px;
+letter-spacing:5px;
+color:#9c9bff;
+margin-bottom:30px;
+}
+
+h1{
+font-family:Orbitron;
+font-weight:900;
+font-size:clamp(30px,7vw,65px);
+background:linear-gradient(90deg,#fff,#00eaff,#ff00bb,#fff);
+background-size:300%;
+-webkit-background-clip:text;
+color:transparent;
+animation:shine 5s linear infinite;
+}
+
+@keyframes shine{
+to{background-position:300%}
+}
+
+.name{
+font-family:Orbitron;
+font-size:clamp(40px,12vw,100px);
+font-weight:900;
+color:#00eaff;
+text-shadow:0 0 20px #00eaff,0 0 70px #006aff;
+margin:20px 0;
+animation:pulse 2s infinite alternate;
+}
+
+@keyframes pulse{
+to{filter:brightness(1.5)}
+}
+
+.sub{
+font-size:13px;
+letter-spacing:3px;
+color:#ff70dc;
+margin:15px 0;
+}
+
+.intro{
+color:#b7b5d5;
+font-size:14px;
+line-height:2;
+max-width:650px;
+margin:20px auto;
+}
+
+.roastbox{
+margin:35px auto;
+padding:25px 15px;
+border:1px solid #ff00bb40;
+border-radius:20px;
+background:#ff00bb08;
+box-shadow:0 0 30px #ff00bb10;
+}
+
+.roast-title{
+font-family:Orbitron;
+color:#ff60d2;
+font-size:12px;
+letter-spacing:3px;
+margin-bottom:20px;
+}
+
+.roast{
+font-size:17px;
+font-weight:600;
+color:#fff;
+min-height:65px;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:.5s;
+text-shadow:0 0 15px #ff00bb;
+}
+
+.progress{
+height:5px;
+background:#ffffff10;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.progressbar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff00bb,#00eaff);
+box-shadow:0 0 20px #ff00bb;
+transition:width 1s;
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin:35px 0;
+}
+
+.box{
+min-width:85px;
+padding:20px 12px;
+border:1px solid #00eaff40;
+border-radius:15px;
+background:#ffffff08;
+}
+
+.box span{
+display:block;
+font-family:Orbitron;
+font-size:30px;
+color:#00eaff;
+}
+
+.box small{
+font-size:10px;
+letter-spacing:2px;
+color:#aaa;
+}
+
+.status{
+color:#ff70dc;
+font-size:13px;
+margin:20px;
+}
+
+button{
+background:linear-gradient(90deg,#7200ff,#ff00bb);
+color:white;
+border:none;
+border-radius:40px;
+padding:14px 28px;
+font-family:inherit;
+cursor:pointer;
+margin:10px;
+box-shadow:0 0 25px #a000ff40;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.hidden{display:none!important}
+
+.birthday{
+animation:reveal 2s ease;
+}
+
+@keyframes reveal{
+from{opacity:0;transform:scale(.6)}
+to{opacity:1;transform:scale(1)}
+}
+
+.birthday h1{
+font-size:clamp(35px,8vw,80px);
+}
+
+.birthday .name{
+font-size:clamp(45px,12vw,100px);
+}
+
+.cake{
+font-size:75px;
+margin:25px;
+animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+to{transform:translateY(-15px) rotate(5deg)}
+}
+
+.wish{
+font-size:15px;
+line-height:2.2;
+color:#dedbff;
+max-width:600px;
+margin:25px auto;
+}
+
+.number{
+font-family:Orbitron;
+font-size:clamp(20px,5vw,38px);
+color:#00eaff;
+margin:25px 0;
+text-shadow:0 0 20px #00eaff;
+overflow-wrap:anywhere;
+}
+
+.footer{
+font-family:Orbitron;
+font-size:10px;
+letter-spacing:3px;
+color:#666b9e;
+margin-top:40px;
+}
+
+.confetti{
+position:fixed;
+top:-20px;
+width:9px;
+height:15px;
+z-index:10;
+animation:fall 5s linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(900deg);opacity:0}
+}
+
+@media(max-width:450px){
+.card{padding:35px 15px}
+.box{min-width:65px;padding:15px 8px}
+.box span{font-size:24px}
+.countdown{gap:7px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+<div class="card">
+
+<div class="top">CLASSIFIED BIRTHDAY PROJECT // 2026</div>
+
+<h1>MISSION: QASEEM</h1>
+<div class="name">QASEEM</div>
+
+<div class="sub">THE LEGEND IS LOADING... 😂</div>
+
+<p class="intro">
+Welcome to the most secret birthday operation of the year.<br>
+Aaj ek aise bande ki birthday aa rahi hai
+jiski harkatein NASA bhi explain nahi kar sakta. 🤡<br><br>
+
+31 December ko paida hona bhi koi normal baat nahi.<br>
+Bhai ne socha saal khatam hone se pehle
+apna software launch kar deta hoon.<br><br>
+
+Is bande ki personality Windows ke trial version jaisi hai.<br>
+Features bohat hain, lekin samajh koi nahi aata.<br><br>
+
+Qaseem woh banda hai jo group mein message kare
+to notification se zyada tension hoti hai.<br>
+Aur jab chup ho jaye to lagta hai phone kharab ho gaya.<br><br>
+
+Iski akal ka network itna weak hai
+ke WiFi bhi isko connect karne se mana kar deta hai.<br><br>
+
+Bhai ki speed dekh kar kachwa bhi kahe:
+"Yr thora fast ho ja, meri reputation kharab ho rahi hai."<br><br>
+
+Qaseem ki planning dekh kar Google Maps bhi
+destination change kar deta hai.<br><br>
+
+Lekin jokes aside...<br>
+Apna dost apni jagah legendary hai.
+Aur aaj uski birthday ke liye
+ek special surprise loading hai. ❤️
+</p>
+
+<div class="roastbox">
+<div class="roast-title">⚠ LIVE ROASTING SYSTEM ⚠</div>
+
+<div class="roast" id="roast">
+Qaseem ka IQ loading... 😂
+</div>
+
+<div class="progress">
+<div class="progressbar" id="bar"></div>
+</div>
+</div>
+
+<div class="sub">BIRTHDAY UNLOCK COUNTDOWN</div>
+
+<div id="timer">
+
+<div class="countdown">
+<div class="box"><span id="d">00</span><small>DAYS</small></div>
+<div class="box"><span id="h">00</span><small>HOURS</small></div>
+<div class="box"><span id="m">00</span><small>MINUTES</small></div>
+<div class="box"><span id="s">00</span><small>SECONDS</small></div>
+</div>
+
+<div class="status" id="status">
+SYSTEM WAITING FOR MIDNIGHT 🎂
+</div>
+
+<button id="sound">🔊 ENABLE COUNTDOWN SOUND</button>
+</div>
+
+<div id="birthday" class="hidden birthday">
+
+<div class="cake">🎂</div>
+
+<h1>HAPPY BIRTHDAY</h1>
+
+<div class="name">QASEEM</div>
+
+<div class="sub">THE LEGEND HAS BEEN UNLOCKED 🎉</div>
+
+<p class="wish">
+Happy Birthday mere bhai! ❤️<br><br>
+
+Allah tumhein hamesha khush rakhe,
+zindagi mein kamiyabi de aur har din
+tumhare liye beautiful memories laaye.<br><br>
+
+Dosti apni legendary rahe,
+teri bakchodi kabhi khatam na ho
+aur teri life hamesha happiness se bhari rahe.<br><br>
+
+31 December ko paida hua hai,
+isliye birthday aur New Year ki party
+dono alag alag deni hain. 😂<br><br>
+
+Stay blessed bro! 🎉
+</p>
+
+<div class="cake">🎁 🎆 🥳</div>
+
+<div class="sub">WANT TO MESSAGE ME? ❤️</div>
+
+<div class="number">923447792278</div>
+
+<div class="sub">BAS MESSAGE KARO 😂</div>
+
+</div>
+
+<div class="footer">MADE WITH LOVE FOR QASEEM // END OF FILE</div>
+
+</div>
+</div>
+
+<script>
+
+/* Pakistan time: 31 December 2026 at midnight */
+
+const target = new Date("2026-12-31T00:00:00+05:00").getTime();
+
+const roasts = [
+"Qaseem ka IQ abhi buffering pe hai 😂",
+"Bro ka dimagh airplane mode pe hai ✈️",
+"Iski akal ka network weak hai 📶",
+"Qaseem.exe has stopped working 💀",
+"Legend ke naam pe trial version 😂",
+"Iski harkatein dekh kar Google confused 🤦",
+"Bro ka software abhi update ho raha hai",
+"Qaseem ki speed dekh kar kachwa sharma gaya 🐢",
+"Ek hi piece hai... quality control fail 🤡",
+"Iski baatein sun kar silence better lagti hai",
+"Qaseem ka brain: 404 NOT FOUND",
+"Birthday aa rahi hai, maturity pending hai 😂",
+"Is bande ko samajhna NASA ka mission hai 🚀",
+"New Year aa jayega, akal ka update nahi 😂",
+"Qaseem ki planning: ERROR 500",
+"Bro ki personality loading screen hai",
+"Iski battery full, dimagh low power mode 🔋",
+"Birthday boy ka attitude 100, logic zero",
+"Qaseem ko dekh kar AI bhi confused 🤖",
+"Legend hai bhai... bas thora pagal hai 😂"
+];
+
+let roastIndex=0;
+
+const roast=document.getElementById("roast");
+
+setInterval(()=>{
+roast.style.opacity=0;
+
+setTimeout(()=>{
+roast.textContent=roasts[roastIndex];
+roast.style.opacity=1;
+roastIndex=(roastIndex+1)%roasts.length;
+},400);
+
+},3500);
+
+let audio=null;
+let soundEnabled=false;
+let lastSecond=-1;
+let unlocked=false;
+
+document.getElementById("sound").onclick=async()=>{
+try{
+audio=new(window.AudioContext||window.webkitAudioContext)();
+await audio.resume();
+soundEnabled=true;
+document.getElementById("sound").textContent="🔊 SOUND ENABLED";
+tick();
+}catch(e){}
+};
+
+function tick(){
+if(!soundEnabled||!audio)return;
+
+let osc=audio.createOscillator();
+let gain=audio.createGain();
+
+osc.type="sine";
+osc.frequency.value=750;
+
+gain.gain.setValueAtTime(.06,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);
+
+osc.connect(gain);
+gain.connect(audio.destination);
+
+osc.start();
+osc.stop(audio.currentTime+.12);
+}
+
+function confetti(){
+for(let i=0;i<150;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+
+c.style.background=[
+"#00eaff","#ff00bb","#fff","#a855ff","#ffe066"
+][Math.floor(Math.random()*5)];
+
+c.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),9000);
+}
+}
+
+function reveal(){
+if(unlocked)return;
+unlocked=true;
+
+document.getElementById("timer").classList.add("hidden");
+document.getElementById("birthday").classList.remove("hidden");
+
+document.querySelector(".top").textContent=
+"MISSION COMPLETE // HAPPY BIRTHDAY";
+
+document.querySelector(".roastbox").classList.add("hidden");
+
+confetti();
+setInterval(confetti,7000);
+}
+
+function update(){
+let diff=target-Date.now();
+
+if(diff<=0){
+d.textContent=h.textContent=m.textContent=s.textContent="00";
+reveal();
+return;
+}
+
+let days=Math.floor(diff/86400000);
+let hours=Math.floor(diff%86400000/3600000);
+let mins=Math.floor(diff%3600000/60000);
+let secs=Math.floor(diff%60000/1000);
+
+d.textContent=String(days).padStart(2,"0");
+h.textContent=String(hours).padStart(2,"0");
+m.textContent=String(mins).padStart(2,"0");
+s.textContent=String(secs).padStart(2,"0");
+
+document.getElementById("bar").style.width=
+(100-(diff/86400000/365)*100)+"%";
+
+if(soundEnabled&&secs!==lastSecond)tick();
+lastSecond=secs;
+}
+
+update();
+setInterval(update,200);
+
+/* Live moving stars */
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+particles=[];
+
+for(let i=0;i<130;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+speed:Math.random()*.5+.1
+});
+}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="#b8caff";
+ctx.fill();
+
+p.y-=p.speed;
+
+if(p.y<0){
+p.y=canvas.height;
+p.x=Math.random()*canvas.width;
+}
+});
+
+requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+
+window.addEventListener("resize",resize);
+
+</script>
+
+</body>
+</html>
